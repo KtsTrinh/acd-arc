@@ -49,47 +49,50 @@ export default async function Footer() {
           </div>
         </div>
 
-        {/* Categories */}
-        <div className="space-y-3">
-          <h4 className="text-white font-semibold text-xs uppercase tracking-wider">
-            Danh Mục Sản Phẩm
-          </h4>
-          <ul className="space-y-2 text-xs">
-            <li>
-              <Link
-                href="/products"
-                className="hover:text-thuy-400 transition-colors"
-              >
-                Tất cả sản phẩm
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/cart"
-                className="hover:text-thuy-400 transition-colors"
-              >
-                Giỏ hàng &amp; thanh toán
-              </Link>
-            </li>
-          </ul>
+        <div>
+          {/* Categories */}
+          <div className="space-y-3">
+            <h4 className="text-white font-semibold text-xs uppercase tracking-wider">
+              Danh Mục Sản Phẩm
+            </h4>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <Link
+                  href="/products"
+                  className="hover:text-thuy-400 transition-colors"
+                >
+                  Tất cả sản phẩm
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/cart"
+                  className="hover:text-thuy-400 transition-colors"
+                >
+                  Giỏ hàng &amp; thanh toán
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Bộ Công Thương Badge */}
+          <div className="mt-4">
+            <a
+              href="https://online.gov.vn/nen-tang/4ac0c3e8-b68d-406f-94f5-8219be5bd19c"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Đã xác nhận với Bộ Công Thương"
+              className="inline-block"
+            >
+              <img
+                src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png"
+                alt="Đã thông báo Bộ Công Thương"
+                className="h-[44px] w-auto"
+              />
+            </a>
+          </div>
         </div>
 
-        {/* Bộ Công Thương Badge */}
-        <div className="mt-4">
-          <a
-            href="https://online.gov.vn/nen-tang/4ac0c3e8-b68d-406f-94f5-8219be5bd19c"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Đã xác nhận với Bộ Công Thương"
-            className="inline-block"
-          >
-            <img
-              src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png"
-              alt="Đã thông báo Bộ Công Thương"
-              className="h-[44px] w-auto"
-            />
-          </a>
-        </div>
 
         {/* Resources */}
         <div className="space-y-3">
