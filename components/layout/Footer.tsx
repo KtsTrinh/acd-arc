@@ -71,7 +71,25 @@ export default async function Footer() {
                 Giỏ hàng &amp; thanh toán
               </Link>
             </li>
+            <a href="https://online.gov.vn/nen-tang/4ac0c3e8-b68d-406f-94f5-8219be5bd19c" target="_blank" title="Đã xác nhận với Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã xác nhận" style="height:44px;" /></a>
           </ul>
+        </div>
+
+        {/* Bộ Công Thương Badge */}
+        <div className="mt-4">
+          <a
+            href="https://online.gov.vn/nen-tang/4ac0c3e8-b68d-406f-94f5-8219be5bd19c"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Đã xác nhận với Bộ Công Thương"
+            className="inline-block"
+          >
+            <img
+              src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png"
+              alt="Đã thông báo Bộ Công Thương"
+              className="h-[44px] w-auto"
+            />
+          </a>
         </div>
 
         {/* Resources */}
@@ -110,7 +128,7 @@ export default async function Footer() {
               try {
                 const parsed = JSON.parse(settings.privacyPolicy || "[]");
                 if (Array.isArray(parsed)) sections = parsed;
-              } catch {}
+              } catch { }
               return sections.map((s, idx) => (
                 <li key={idx}>
                   <Link
@@ -164,39 +182,39 @@ export default async function Footer() {
             {(settings.facebookUrl ||
               settings.instagramUrl ||
               settings.youtubeUrl) && (
-              <li className="flex items-center gap-3 pt-1">
-                {settings.facebookUrl && (
-                  <a
-                    href={settings.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-thuy-400 transition-colors"
-                  >
-                    Facebook
-                  </a>
-                )}
-                {settings.instagramUrl && (
-                  <a
-                    href={settings.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-thuy-400 transition-colors"
-                  >
-                    Instagram
-                  </a>
-                )}
-                {settings.youtubeUrl && (
-                  <a
-                    href={settings.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-thuy-400 transition-colors"
-                  >
-                    YouTube
-                  </a>
-                )}
-              </li>
-            )}
+                <li className="flex items-center gap-3 pt-1">
+                  {settings.facebookUrl && (
+                    <a
+                      href={settings.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-thuy-400 transition-colors"
+                    >
+                      Facebook
+                    </a>
+                  )}
+                  {settings.instagramUrl && (
+                    <a
+                      href={settings.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-thuy-400 transition-colors"
+                    >
+                      Instagram
+                    </a>
+                  )}
+                  {settings.youtubeUrl && (
+                    <a
+                      href={settings.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-thuy-400 transition-colors"
+                    >
+                      YouTube
+                    </a>
+                  )}
+                </li>
+              )}
           </ul>
         </div>
       </div>
