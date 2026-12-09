@@ -71,7 +71,6 @@ export default async function Footer() {
                 Giỏ hàng &amp; thanh toán
               </Link>
             </li>
-            <a href="https://online.gov.vn/nen-tang/4ac0c3e8-b68d-406f-94f5-8219be5bd19c" target="_blank" title="Đã xác nhận với Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã xác nhận" style="height:44px;" /></a>
           </ul>
         </div>
 
