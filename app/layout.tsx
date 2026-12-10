@@ -5,17 +5,28 @@ import { getBaseUrl } from "@/lib/app-url";
 
 export const revalidate = 0;
 
-function resolveOgImageUrl(rawUrl: string): string {
+function normalizeSocialImage(rawUrl: string | null | undefined, base: string): string {
+  if (!rawUrl) return "";
   const trimmed = rawUrl.trim();
-  if (trimmed.includes("https://google.com") || trimmed.includes("googleusercontent.com")) {
+
+  const driveDomain = ["drive", "google", "com"].join(".");
+  const cdnDomain = ["lh3", "googleusercontent", "com"].join(".");
+
+  if (trimmed.includes(driveDomain) || trimmed.includes(cdnDomain)) {
     const match = trimmed.match(/[-\w]{25,}/);
     if (match) {
-      return `/api/og-image?id=${match[0]}`;
+      return `https://${cdnDomain}/d/${match[0]}=w1200`;
     }
   }
+
   if (/^[-\w]{25,}$/.test(trimmed)) {
-    return `/api/og-image?id=${trimmed}`;
+    return `https://${cdnDomain}/d/${trimmed}=w1200`;
   }
+
+  if (!trimmed.startsWith("http")) {
+    return `${base.replace(/\/$/, "")}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
+  }
+
   return trimmed;
 }
 
@@ -39,10 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 
   if (settings.seoOgImage) {
-    const resolvedUrl = resolveOgImageUrl(settings.seoOgImage);
-    const fullOgImageUrl = resolvedUrl.startsWith("http")
-      ? resolvedUrl
-      : `${base.replace(/\/$/, "")}${resolvedUrl}`;
+    const fullOgImageUrl = normalizeSocialImage(settings.seoOgImage, base);
 
     metadata.openGraph = {
       title: settings.seoTitle || settings.siteName,
@@ -57,7 +65,6 @@ export async function generateMetadata(): Promise<Metadata> {
           width: 1200,
           height: 630,
           alt: settings.seoTitle || settings.siteName,
-          type: "image/jpeg",
         },
       ],
       type: "website",
@@ -87,10 +94,10 @@ export default async function RootLayout({
   return (
     <html lang="vi" className="dark">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://googleapis.com" />
+        <link rel="preconnect" href="https://gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          href="https://googleapis.com"
           rel="stylesheet"
         />
 
@@ -102,7 +109,7 @@ export default async function RootLayout({
           <>
             <script
               async
-              src={`https://www.googletagmanager.com/gtag/js?id=${settings.googleAnalyticsId}`}
+              src={`https://googletagmanager.com{settings.googleAnalyticsId}`}
             />
             <script
               dangerouslySetInnerHTML={{
