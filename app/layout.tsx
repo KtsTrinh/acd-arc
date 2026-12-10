@@ -5,15 +5,29 @@ import { getBaseUrl } from "@/lib/app-url";
 
 export const revalidate = 0;
 
+function resolveOgImageUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (trimmed.includes("https://google.com") || trimmed.includes("googleusercontent.com")) {
+    const match = trimmed.match(/[-\w]{25,}/);
+    if (match) {
+      return `/api/og-image?id=${match[0]}`;
+    }
+  }
+  if (/^[-\w]{25,}$/.test(trimmed)) {
+    return `/api/og-image?id=${trimmed}`;
+  }
+  return trimmed;
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   const base = getBaseUrl();
 
   const keywords = settings.seoKeywords
     ? settings.seoKeywords
-        .split(",")
-        .map((k) => k.trim())
-        .filter(Boolean)
+      .split(",")
+      .map((k) => k.trim())
+      .filter(Boolean)
     : [];
 
   const metadata: Metadata = {
@@ -25,17 +39,34 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 
   if (settings.seoOgImage) {
+    const resolvedUrl = resolveOgImageUrl(settings.seoOgImage);
+    const fullOgImageUrl = resolvedUrl.startsWith("http")
+      ? resolvedUrl
+      : `${base.replace(/\/$/, "")}${resolvedUrl}`;
+
     metadata.openGraph = {
       title: settings.seoTitle || settings.siteName,
       description: settings.seoDescription || settings.siteDescription,
-      images: [{ url: settings.seoOgImage }],
+      url: base,
+      siteName: settings.siteName,
+      locale: "vi_VN",
+      images: [
+        {
+          url: fullOgImageUrl,
+          secureUrl: fullOgImageUrl,
+          width: 1200,
+          height: 630,
+          alt: settings.seoTitle || settings.siteName,
+          type: "image/jpeg",
+        },
+      ],
       type: "website",
     };
     metadata.twitter = {
       card: "summary_large_image",
       title: settings.seoTitle || settings.siteName,
       description: settings.seoDescription || settings.siteDescription,
-      images: [settings.seoOgImage],
+      images: [fullOgImageUrl],
     };
   }
 
