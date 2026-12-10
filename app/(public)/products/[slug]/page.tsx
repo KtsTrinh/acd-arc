@@ -68,7 +68,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     tags ? `Tags: ${tags}` : "",
   ].filter(Boolean);
 
-  const desc = parts.join(" | ");
+  const desc =
+    parts.join(" | ") ||
+    `${product.name} - Thiết kế kiến trúc & nội thất cao cấp tại ACD Studio.`;
 
   return {
     alternates: { canonical: `/products/${params.slug}` },
