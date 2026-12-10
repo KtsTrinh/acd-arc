@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     openGraph: {
       title: product.name,
       description: desc,
-      url: `https://acd-arc.com{params.slug}`,
+      url: `https://acd-arc.com/products/${params.slug}`,
       siteName: "ACD Studio",
       locale: "vi_VN",
       type: "website",
