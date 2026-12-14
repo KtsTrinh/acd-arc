@@ -4,6 +4,13 @@ import { getBaseUrl } from "@/lib/app-url";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = request.headers.get("host");
+  if (host === "www.acd-arc.com") {
+    const url = request.nextUrl.clone();
+    url.protocol = "https:";
+    url.host = "acd-arc.com";
+    return NextResponse.redirect(url, 301);
+  }
   const token = request.cookies.get("acd_session_token")?.value;
   const base = getBaseUrl(request);
 

@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
     : [];
 
   const metadata: Metadata = {
-    metadataBase: new URL(base),
+    metadataBase: new URL("https://acd-arc.com"),
     title: settings.seoTitle || settings.siteName,
     description: settings.seoDescription || settings.siteDescription,
     keywords,

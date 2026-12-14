@@ -1,11 +1,12 @@
-﻿import { MetadataRoute } from "next";
-import { getBaseUrl } from "@/lib/app-url";
+﻿import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = getBaseUrl();
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin/", "/api/"] }],
-    sitemap: `${base}/sitemap.xml`,
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/login", "/cart", "/api/"],
+    },
+    sitemap: "https://acd-arc.com/sitemap.xml",
   };
 }
-

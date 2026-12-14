@@ -1,4 +1,5 @@
 ﻿import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -9,6 +10,14 @@ import { ArrowRight } from "lucide-react";
 export const revalidate = 0;
 
 const FALLBACK_HERO = "https://i.pinimg.com/736x/ef/ec/58/efec58efa298d13dca0dde95e2528f20.jpg";
+
+export async function generateMetadata({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }): Promise<Metadata> {
+  const hasParams = !!searchParams && Object.values(searchParams).some((v) => v !== undefined && v !== "");
+  return {
+    alternates: { canonical: "/" },
+    robots: hasParams ? { index: false, follow: true } : undefined,
+  };
+}
 
 export default async function HomePage() {
   const [groups, settings] = await Promise.all([

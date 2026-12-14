@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -25,6 +26,16 @@ interface ProductsPageProps {
   featured?: string;
   page?: string;
   size?: string;
+  };
+}
+
+export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
+  const hasParams = Object.values(searchParams || {}).some(
+    (v) => v !== undefined && v !== ""
+  );
+  return {
+    alternates: { canonical: "/products" },
+    robots: hasParams ? { index: false, follow: true } : undefined,
   };
 }
 
