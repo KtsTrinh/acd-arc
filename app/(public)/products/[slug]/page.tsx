@@ -94,6 +94,63 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function Page({ params }: { params: { slug: string } }) {
-  return <ProductDetailClient params={params} />;
+export default async function Page({ params }: { params: { slug: string } }) {
+  const product = await getProduct(params.slug);
+
+  const stripHtml = (s: string) => s.replace(/<[^>]*>/g, "").trim();
+
+  const img = product
+    ? product.thumbnailIsVideo
+      ? "https://acd-arc.com/favicon.ico"
+      : normalizeSocialImage(product.thumbnail)
+    : "";
+
+  const price = product ? (product.priceAfterDiscount ?? product.price) : null;
+  const numericPrice =
+    typeof price === "number" && price > 0 ? price : Number(price) > 0 ? Number(price) : null;
+
+  const productSchema = product
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        image: img,
+        description: stripHtml(product.shortDesc || product.description || ""),
+        brand: { "@type": "Brand", name: "ACD Studio" },
+        offers:
+          numericPrice !== null
+            ? {
+                "@type": "Offer",
+                url: `https://acd-arc.com/products/${product.slug}`,
+                priceCurrency: "VND",
+                price: numericPrice,
+                availability: "https://schema.org/InStock",
+              }
+            : undefined,
+      }
+    : null;
+
+  const breadcrumbSchema = product
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://acd-arc.com" },
+          { "@type": "ListItem", position: 2, name: "Sản phẩm", item: "https://acd-arc.com/products" },
+          { "@type": "ListItem", position: 3, name: product.name, item: `https://acd-arc.com/products/${product.slug}` },
+        ],
+      }
+    : null;
+
+  return (
+    <>
+      {productSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
+      )}
+      {breadcrumbSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      )}
+      <ProductDetailClient params={params} />
+    </>
+  );
 }
