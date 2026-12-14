@@ -46,8 +46,34 @@ export default async function HomePage() {
     .map((g) => ({ name: String(g.productGroup || "").trim(), count: g?._count?._all || 0 }))
     .filter((g) => g.name);
 
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "ACD Studio",
+    alternateName: "ACD Architecture & Design",
+    url: "https://acd-arc.com",
+    logo: "https://acd-arc.com/favicon.ico",
+    address: settings.contactAddress,
+    telephone: settings.contactPhone,
+    email: settings.contactEmail,
+  };
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "ACD Studio",
+    url: "https://acd-arc.com",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://acd-arc.com/products?search={search_term_string}",
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+      <div className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 z-0">
         {isVideo && (embedCode || desktopSource || mobileSource) ? (
           <>
@@ -60,12 +86,12 @@ export default async function HomePage() {
             ) : (
               <>
                 {desktopSource?.kind === "file" && (
-                  <video className={`absolute inset-0 h-full w-full object-center ${mobileSource?.src !== desktopSource.src ? "hidden sm:block " : ""}${videoFit === "contain" ? "object-contain" : "object-cover"}`} autoPlay muted loop playsInline preload="auto">
+                  <video className={`absolute inset-0 h-full w-full object-center ${mobileSource?.src !== desktopSource.src ? "hidden sm:block " : ""}${videoFit === "contain" ? "object-contain" : "object-cover"}`} autoPlay muted loop playsInline preload="metadata">
                     <source src={desktopSource.src} type={desktopSource.src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
                   </video>
                 )}
                 {mobileSource?.kind === "file" && mobileSource?.src !== desktopSource?.src && (
-                  <video className={`absolute inset-0 h-full w-full object-center sm:hidden ${videoFit === "contain" ? "object-contain" : "object-cover"}`} autoPlay muted loop playsInline preload="auto">
+                  <video className={`absolute inset-0 h-full w-full object-center sm:hidden ${videoFit === "contain" ? "object-contain" : "object-cover"}`} autoPlay muted loop playsInline preload="metadata">
                     <source src={mobileSource.src} type={mobileSource.src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
                   </video>
                 )}
@@ -115,6 +141,7 @@ export default async function HomePage() {
 
         <footer className="px-6 sm:px-12 py-6 text-center text-xs text-slate-400">© {new Date().getFullYear()} ACD Architecture &amp; Interior Design Studio</footer>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

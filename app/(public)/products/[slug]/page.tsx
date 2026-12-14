@@ -125,6 +125,21 @@ export default async function Page({ params }: { params: { slug: string } }) {
                 priceCurrency: "VND",
                 price: numericPrice,
                 availability: "https://schema.org/InStock",
+                shippingDetails: {
+                  "@type": "OfferShippingDetails",
+                  shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "VND" },
+                  shippingDestination: { "@type": "DefinedRegion", addressCountry: "VN" },
+                  deliveryTime: {
+                    "@type": "ShippingDeliveryTime",
+                    handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+                    transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+                  },
+                },
+                hasMerchantReturnPolicy: {
+                  "@type": "MerchantReturnPolicy",
+                  applicableCountry: "VN",
+                  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+                },
               }
             : undefined,
       }

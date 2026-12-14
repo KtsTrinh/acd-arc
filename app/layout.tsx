@@ -1,7 +1,11 @@
 ﻿import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { getSettings } from "@/lib/settings";
 import { getBaseUrl } from "@/lib/app-url";
+
+const inter = Inter({ subsets: ["latin", "vietnamese"], display: "swap" });
 
 export const revalidate = 0;
 
@@ -96,6 +100,8 @@ export default async function RootLayout({
       <head>
         <link rel="preconnect" href="https://googleapis.com" />
         <link rel="preconnect" href="https://gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+        <link rel="preconnect" href="https://drive.google.com" />
         <link
           href="https://googleapis.com"
           rel="stylesheet"
@@ -107,11 +113,14 @@ export default async function RootLayout({
 
         {settings.googleAnalyticsId && (
           <>
-            <script
+            <Script
               async
               src={`https://googletagmanager.com{settings.googleAnalyticsId}`}
+              strategy="afterInteractive"
             />
-            <script
+            <Script
+              id="gtag-init"
+              strategy="afterInteractive"
               dangerouslySetInnerHTML={{
                 __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${settings.googleAnalyticsId}');`,
               }}
@@ -119,7 +128,7 @@ export default async function RootLayout({
           </>
         )}
       </head>
-      <body className="min-h-screen bg-thuy-900 text-slate-100 antialiased selection:bg-thuy-400 selection:text-thuy-950">
+        <body className={`${inter.className} min-h-screen bg-thuy-900 text-slate-100 antialiased selection:bg-thuy-400 selection:text-thuy-950`}>
         {children}
 
         {settings.bodyEmbedCode && (

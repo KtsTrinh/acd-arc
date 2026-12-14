@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 
 const nextConfig = {
+  compress: true,
   reactStrictMode: false,
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
