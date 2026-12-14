@@ -287,6 +287,7 @@ export default function Navbar() {
             </form>
 
             <button
+              aria-label="Giỏ hàng"
               onClick={handleCartOpen}
               className="relative p-2.5 rounded-full bg-thuy-850/80 hover:bg-thuy-700/80 text-slate-300 hover:text-thuy-300 border border-thuy-700/60 transition-colors"
               title="Giỏ tài nguyên"
@@ -370,6 +371,7 @@ export default function Navbar() {
             )}
 
             <button
+              aria-label="Mở menu"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2.5 rounded-xl bg-thuy-850 text-slate-300 border border-thuy-700"
             >
